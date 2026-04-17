@@ -1,0 +1,40 @@
+// This file is Prisma's main schema file.
+// It describes:
+// 1. which database we use
+// 2. how Prisma should generate its client
+// 3. what tables (models) exist in our database
+
+generator client {
+  // Prisma generates a TypeScript/JavaScript client from this schema.
+  // That generated client is what we import in lib/prisma.ts.
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // SQLite is very beginner-friendly because it stores data in a local file.
+  // You do not need to install or run a separate database server.
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Todo {
+  // "id" is the unique primary key for each todo.
+  // autoincrement() means Prisma/SQLite will automatically assign 1, 2, 3, 4...
+  id Int @id @default(autoincrement())
+
+  // The main text of the todo.
+  title String
+
+  // Optional longer text.
+  // We set a default empty string so the API can stay simple.
+  description String @default("")
+
+  // Whether the task is done.
+  completed Boolean @default(false)
+
+  // createdAt is automatically set only once, when the row is first created.
+  createdAt DateTime @default(now())
+
+  // updatedAt automatically changes every time the row is updated.
+  updatedAt DateTime @updatedAt
+}
